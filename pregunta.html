@@ -1,0 +1,220 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pregunta</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .pregunta {
+            min-height: 100vh;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .imagina {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .situacion {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        .opciones button {
+            display: block;
+            margin: 12px auto;
+            padding: 15px 30px;
+            width: 90%;
+            max-width: 420px;
+            font-size: 1.1rem;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            background: #ff3b3b;
+            color: white;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .opciones button:hover { transform: scale(1.05); }
+
+        .correcta { background: #43a047 !important; }
+        .incorrecta { background: #e53935 !important; }
+        .bloqueada {
+            background: #9e9e9e !important;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .mensaje-feedback {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .continuar { margin-top: 40px; }
+
+        .continuar button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            background: #ff3b3b;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .continuar button:hover { transform: scale(1.08); }
+    </style>
+</head>
+
+<body>
+
+<section class="pregunta">
+
+    <div class="imagina">IMAGINA ESTA SITUACIÓN</div>
+    <div class="situacion" id="situacion"></div>
+
+    <h2>¿CÓMO AYUDARÍAS A ESTA PERSONA?</h2>
+
+    <div class="opciones" id="opciones"></div>
+    <div class="mensaje-feedback" id="feedback"></div>
+
+    <div class="continuar">
+        <a href="segunda.html"><button>➡️ Continuar</button></a>
+    </div>
+
+</section>
+
+<script>
+    const escenarios = [
+        {
+            texto: "Un compañero es insultado constantemente por otros en la escuela.",
+            respuestas: [
+                { t: "Hablar con un maestro o director", c: true },
+                { t: "Apoyarlo y no dejarlo solo", c: true },
+                { t: "Denunciar el acoso", c: true },
+                { t: "Ignorar lo que pasa", c: false },
+                { t: "Reírse con los demás", c: false }
+            ]
+        },
+        {
+            texto: "Una persona es agredida verbalmente frente a todos.",
+            respuestas: [
+                { t: "Defenderla con respeto", c: true },
+                { t: "Pedir ayuda a una autoridad", c: true },
+                { t: "Calmar la situación", c: true },
+                { t: "Grabar y subirlo a redes", c: false },
+                { t: "Provocar más peleas", c: false }
+            ]
+        },
+        {
+            texto: "Un amigo recibe burlas en redes sociales.",
+            respuestas: [
+                { t: "Apoyarlo emocionalmente", c: true },
+                { t: "Reportar las publicaciones", c: true },
+                { t: "Hablar con un adulto", c: true },
+                { t: "Compartir las burlas", c: false },
+                { t: "Decir que no es importante", c: false }
+            ]
+        }
+    ];
+
+    const escenario = escenarios[Math.floor(Math.random() * escenarios.length)];
+    document.getElementById("situacion").textContent = escenario.texto;
+
+    const opciones = escenario.respuestas.sort(() => Math.random() - 0.5);
+    const contenedor = document.getElementById("opciones");
+    let correctas = 0;
+
+    opciones.forEach(r => {
+        const b = document.createElement("button");
+        b.textContent = r.t;
+        b.onclick = () => evaluar(b, r.c);
+        contenedor.appendChild(b);
+    });
+
+    function evaluar(boton, correcta) {
+        if (boton.disabled) return;
+
+        const feedback = document.getElementById("feedback");
+
+        if (correcta) {
+            boton.classList.add("correcta");
+            boton.disabled = true;
+            correctas++;
+
+            const mensajes = [
+                "👏 Muy bien, elegiste una acción correcta.",
+                "💚 Excelente, eso ayuda a prevenir la violencia.",
+                "🌟 Gran decisión, demuestra empatía."
+            ];
+
+            feedback.textContent =
+                mensajes[Math.floor(Math.random() * mensajes.length)];
+        } else {
+            boton.classList.add("incorrecta");
+            boton.disabled = true;
+
+            const mensajesMalos = [
+                "❌ Elegiste una mala opción.",
+                "⚠️ Esa acción no ayuda a la situación.",
+                "🚫 Esa decisión puede empeorar el problema."
+            ];
+
+            feedback.textContent =
+                mensajesMalos[Math.floor(Math.random() * mensajesMalos.length)];
+
+            setTimeout(() => {
+                boton.classList.remove("incorrecta");
+                boton.classList.add("bloqueada");
+            }, 700);
+        }
+
+        if (correctas === 3) {
+            feedback.textContent =
+                "✨ Increíble trabajo. Tomaste todas las decisiones correctas.";
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

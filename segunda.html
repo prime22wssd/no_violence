@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cómo prevenir la violencia</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .resolver {
+            min-height: 100vh;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .resolver h2 {
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        /* 🔹 DISPERSIÓN EN PANTALLA */
+        .opciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .opciones button {
+            padding: 18px 20px;
+            font-size: 1.05rem;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            background: #ff3b3b;
+            color: white;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            text-align: center;
+        }
+
+        .opciones button:hover {
+            transform: scale(1.05);
+        }
+
+        .correcta { background: #43a047 !important; }
+        .incorrecta { background: #e53935 !important; }
+
+        .bloqueada {
+            background: #9e9e9e !important;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .feedback {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .nav {
+            margin-top: 40px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #ff3b3b;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="resolver">
+
+    <h2>¿Qué palabras de apoyo le dirías a una persona que esté pasando por una situación así?</h2>
+
+    <div class="opciones" id="opciones"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="nav">
+        <a href="index.html">⬅ Volver al inicio</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="final.html">Reflexión final ➡</a>
+    </div>
+
+</section>
+
+<script>
+    const respuestas = [
+        { t: "💚 No estás solo/a, puedes contar conmigo", c: true },
+        { t: "🤍 Lo que sientes es importante", c: true },
+        { t: "🛟 Buscar ayuda es una buena decisión", c: true },
+
+        { t: "🙄 Eso no es para tanto", c: false },
+        { t: "🚫 Mejor no hables de eso", c: false },
+        { t: "😒 Cada quien tiene sus problemas", c: false },
+        { t: "🤷 Aguántate, así es la vida", c: false },
+        { t: "❌ Seguro tú lo provocaste", c: false }
+    ];
+
+    respuestas.sort(() => Math.random() - 0.5);
+
+    const cont = document.getElementById("opciones");
+    const feedback = document.getElementById("feedback");
+    let buenas = 0;
+
+    respuestas.forEach(r => {
+        const b = document.createElement("button");
+        b.textContent = r.t;
+        b.onclick = () => evaluar(b, r.c);
+        cont.appendChild(b);
+    });
+
+    function evaluar(btn, correcta) {
+        if (btn.disabled) return;
+
+        if (correcta) {
+            btn.classList.add("correcta");
+            btn.disabled = true;
+            buenas++;
+
+            const mensajes = [
+                "💚 Muy bien, esas palabras apoyan de verdad.",
+                "👏 Excelente forma de ayudar.",
+                "🌟 Ese apoyo puede cambiar vidas."
+            ];
+
+            feedback.textContent =
+                mensajes[Math.floor(Math.random() * mensajes.length)];
+        } else {
+            btn.classList.add("incorrecta");
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.classList.remove("incorrecta");
+                btn.classList.add("bloqueada");
+            }, 700);
+        }
+
+        if (buenas === 3) {
+            feedback.textContent =
+                "✨ Excelente trabajo, demostraste empatía y apoyo real.";
+        }
+    }
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reflexión Final</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #9f9bbd, #6f6aa8);
+            color: white;
+        }
+
+        .final {
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .final h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+
+        .final p {
+            max-width: 650px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .final button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            background: #ff3b3b;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .final button:hover {
+            transform: scale(1.08);
+        }
+
+        .compromiso {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        .compromiso.mostrar {
+            opacity: 1;
+        }
+
+        .nav {
+            margin-top: 40px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #ffeaea;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="final">
+        <h2>Reflexión Final</h2>
+
+        <p>
+            La violencia no soluciona los problemas.
+            Cada acción, palabra y decisión que tomamos
+            puede marcar la diferencia en la vida de los demás.
+            Elegir el respeto, la empatía y el diálogo
+            es el primer paso para construir una sociedad mejor.
+        </p>
+
+        <button onclick="mostrarCompromiso()">🤍 Me comprometo a no usar violencia</button>
+
+        <div id="compromiso" class="compromiso">
+            ✨ El cambio comienza contigo. Cada acción cuenta.
+        </div>
+
+        <div class="nav">
+            <a href="index.html">⬅ Volver al inicio</a>
+        </div>
+    </section>
+
+    <script>
+        function mostrarCompromiso() {
+            document.getElementById("compromiso").classList.add("mostrar");
+        }
+    </script>
+
+</body>
+</html>
+
+
